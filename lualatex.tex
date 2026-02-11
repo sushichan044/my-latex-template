@@ -1,0 +1,182 @@
+\documentclass[12pt]{ltjsarticle}
+\usepackage{savesym} %エラー回避のため，念のため
+\usepackage{comment} % \begin{comment} ... \end{comment} で複数行コメントアウト
+\RequirePackage{fix-cm}
+
+%レイアウト設定
+\usepackage{bxpapersize}
+\usepackage{multicol} %多段組
+\usepackage{vwcol} %多段組の拡張
+\usepackage{balance} %文章の高さを揃える
+\usepackage{setspace} %一部の行間スペースの調整
+\usepackage{chngpage} %ページ設定
+\usepackage[no-math]{fontspec}
+\usepackage[unicode,hidelinks,pdfusetitle]{hyperref}
+\usepackage{footnotebackref} % 脚注から本文へ飛べる
+\usepackage[no-math,haranoaji,deluxe]{luatexja-preset}
+
+% グラフィックス
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage[absolute,overlay]{textpos}
+
+% 図やPDFファイルの読み込み
+\usepackage{grffile}
+\usepackage{pdfpages}
+\usepackage{wrapfig}
+\usepackage[hang,small,bf]{caption}
+\usepackage[subrefformat=parens]{subcaption}
+\captionsetup{compatibility=false}
+
+%見出し，段落など
+\usepackage[compact]{titlesec} %見出しのカスタマイズ
+\usepackage{indentfirst} %何故か段落で字下げされないので強制的に
+\setlength{\parskip}{0\zw} %段落間余白
+\parindent = 1\zw %段落の字下げ量
+
+% 引用
+\usepackage{biblatex}
+% \addbibresource{ref.bib}
+\ExecuteBibliographyOptions{
+  sorting=none,%参考文献でのソートを登場順にする
+  sortcites=true,%\cite{}の中に書いた順番通りの出力する(falseなら並び替えない)
+  date=year,%dateの表示はyearのみにする
+  urldate=iso,%urldateの表示はyyyy-mm-ddにする
+  seconds=true, % required for urldate=iso
+  maxnames=8, %著者がmaxnamesを超えるときminnamesの数まで省略する
+  minnames=3,
+  maxbibnames=99,%参考文献では99人まで著者を載せる
+  isbn=false,%isbnを出力しない
+  url=true,%デフォルト値
+  doi=true,%デフォルト値
+  eprint=true%デフォルト値
+}
+
+%表
+\usepackage{longtable} %複数ページに渡る表
+\usepackage{booktabs, multirow} %高機能な表
+\usepackage{threeparttable} %上2つで手が届かない表の微調整
+\usepackage{makecell} %列見出しの作成やセル内テキストの配置
+\usepackage{hhline} %二重罫線
+\usepackage{bigstrut} %excel2latexで必要
+\usepackage{colortbl} % 表の色付け
+
+% 数学系 インライン数式を \[ \] と書く癖をつける
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+\usepackage{amsfonts}
+\usepackage{bm} % bold math
+\usepackage[version=4]{mhchem}
+\usepackage{siunitx}
+
+% 構造式
+\usepackage{chemfig}
+\makeatletter
+\def\Hv@scale{0.90}
+\makeatother
+\DeclareMathAlphabet{\foo}{OT1}{phv}{m}{n}
+\renewcommand*\printatom[1]{\ensuremath{\foo{#1}}}
+\newcommand*{\myfont}{\fontfamily{phv}\selectfont}
+\DeclareTextFontCommand{\textHv}{\myfont}
+\setchemfig{chemfig style={line width=0.6pt}}
+\setchemfig{atom sep=1.5em}
+\setchemfig{double bond sep=0.3em}
+\newcommand{\noudo}[1]{\left[ \mathrm{{#1}} \right]} % 濃度を表すshorthand e.g. \noudo{HCl}
+
+%リンク参照
+\usepackage{xurl} %URL
+\renewcommand\UrlFont{\mcfamily}
+\usepackage{bookmark}
+\hypersetup{
+  unicode=true,hidelinks,
+	bookmarksopen=false, %ブックマークを開く
+	colorlinks=false, %リンクのテキストに色をつけるか，リンクに枠がつくか
+	linkcolor=black, %内部参照リンク用のカラー
+	citecolor=black, %文献参照リンク用のカラー
+	filecolor=black, %ローカルファイル参照リンク用カラー
+	urlcolor=black %外部参照urlリンク用カラー
+}
+
+%文字フォント
+\usepackage{luatexja-otf}
+\usepackage[warnings-off={mathtools-colon,mathtools-overbracket}]{unicode-math}
+\usepackage{pxrubrica} %漢字にルビをつけられる
+\usepackage[normalem]{ulem} %下線，波線，打ち消し線，上線
+\usepackage[at]{easylist} % @をつかって箇条書き
+
+% \refだけで「図」や「式」を自動挿入
+% https://zenn.dev/arks/articles/3697b25d03f8a8re
+% subfigureが文書にあると小節を参照する際に使う\subrefがおかしくなるので注意
+%% increase link area for cross-references and autoname them, [130514]
+\AtBeginDocument{\renewcommand{\ref}[1]{\mbox{\autoref{#1}}}}
+
+\def\equationautorefname~#1\null{式(#1)\null}
+\def\figureautorefname~#1\null{図#1\null}
+\def\subfigureautorefname#1\null{図#1\null}
+\def\tableautorefname~#1{表#1}
+\def\lstlistingautorefname~#1{コード#1}
+
+\def\partautorefname#1\null{第#1部\null}
+\def\chapterautorefname#1\null{第#1章\null}
+\def\sectionautorefname#1\null{#1節}
+\def\subsectionautorefname~#1\null{#1節}
+\def\subsubsectionautorefname#1\null{#1節}
+\def\paragraphautorefname#1\null{#1段落}
+\def\subparagraphautorefname#1\null{#1段落}
+
+\def\Itemautorefname#1\null{項目#1\null}
+\def\Hfootnoteautorefname#1\null{脚注#1\null}
+\def\theoremautorefname#1\null{定理#1\null}
+\def\FancyVerbLineautorefname#1\null{#1行\null}
+% \def\pageautorefname#1\null{ページ#1\null}
+\def\appendixautorefname#1\null{付録#1\null}
+
+% ここからはソースコードを表示する設定
+\usepackage{listings} %コードの貼り付け
+\usepackage{lltjp-listings} % 日本語も処理
+\renewcommand{\lstlistingname}{Code}
+\definecolor{OliveGreen}{rgb}{0.0,0.6,0.0}
+\definecolor{Orenge}{rgb}{0.89,0.55,0}
+\definecolor{SkyBlue}{rgb}{0.28, 0.28, 0.95}
+\lstset{
+    basicstyle={\ttfamily},
+    identifierstyle={\small},
+    commentstyle={\smallitshape},
+    keywordstyle={\small\bfseries},
+    ndkeywordstyle={\small},
+    stringstyle={\small\ttfamily},
+    frame={tb},
+    breaklines=true,
+    columns=[l]{fullflexible},
+    numbers=left,
+    xrightmargin=0\zw,
+    xleftmargin=3\zw,
+    numberstyle={\scriptsize},
+    stepnumber=1,
+    numbersep=1\zw,
+    lineskip=-0.5ex,
+    stepnumber=1,       % 行数の増間
+    numbersep=1\zw,      % 行数の余白
+    xrightmargin=0\zw,   % 左の余白
+    xleftmargin=2\zw,    % 右の余白
+    framexleftmargin=18pt,  % フレームからの左の余白
+    keepspaces=true,    % スペースを省略せず保持
+    lineskip=-0.2ex,    % 枠線の途切れ防止
+    tabsize = 4,        % タブ数
+    showstringspaces=false,  %文字列中の半角スペースを表示させない
+    keywordstyle={\color{SkyBlue}},     %キーワード(int, ifなど)の書体指定
+    commentstyle={\color{OliveGreen}},  %注釈の書体
+    stringstyle=\color{Orenge}          %文字列
+}
+
+\title{My LuaLaTeX Template}
+\date{\today}
+\author{sushichan044}
+
+\begin{document}
+\maketitle
+
+Hello, LuaLaTeX!
+
+\end{document}

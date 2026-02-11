@@ -1,0 +1,22 @@
+{
+  "name": "my-latex-template",
+  "version": "1.0.0",
+  "private": true,
+  "description": "",
+  "keywords": [],
+  "license": "MIT",
+  "author": "",
+  "type": "module",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "textlint": "textlint"
+  },
+  "devDependencies": {
+    "textlint": "15.2.2",
+    "textlint-filter-rule-comments": "1.2.2",
+    "textlint-plugin-latex2e": "1.2.1",
+    "textlint-rule-preset-ja-engineering-paper": "1.0.4",
+    "textlint-rule-preset-ja-spacing": "2.4.3"
+  },
+  "packageManager": "pnpm@10.29.1"
+}

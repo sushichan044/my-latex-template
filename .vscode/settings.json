@@ -1,0 +1,41 @@
+{
+  "[latex]": {
+    "editor.defaultFormatter": "James-Yu.latex-workshop",
+    "editor.formatOnSave": true
+  },
+  "latex-workshop.bibtex-format.align-equal.enabled": true,
+  "latex-workshop.bibtex-format.sort.enabled": false,
+  "latex-workshop.formatting.latexindent.args": [
+    "%TMPFILE%",
+    "-c",
+    "%WORKSPACE_FOLDER%/",
+    "-l",
+    "%WORKSPACE_FOLDER%/latexindent.yaml",
+    "-r"
+  ],
+  "latex-workshop.formatting.latexindent.path": "latexindent",
+  "latex-workshop.latex.recipe.default": "latexmk (lualatex)",
+  "latex-workshop.latex.recipes": [
+    {
+      "name": "latexmk (lualatex)",
+      "tools": [
+        "lualatexmk"
+      ]
+    }
+  ],
+  "latex-workshop.latex.tools": [
+    {
+      "args": [
+        "-synctex=1",
+        "-interaction=nonstopmode",
+        "-file-line-error",
+        "-lualatex",
+        "-outdir=%OUTDIR%",
+        "%DOC%"
+      ],
+      "command": "latexmk",
+      "env": {},
+      "name": "lualatexmk"
+    }
+  ]
+}

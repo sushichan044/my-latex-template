@@ -1,0 +1,12 @@
+{
+  "plugins": {
+    "latex2e": true
+  },
+  "filters": {
+    "comments": true
+  },
+  "rules": {
+    "preset-ja-engineering-paper": true,
+    "preset-ja-spacing": true
+  }
+}
